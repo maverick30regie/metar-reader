@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>METAR Reader — plain-English airport weather</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>METAR Reader</h1>
+    <p class="tagline">Type an airport code and get the weather in plain English.</p>
+
+    <form method="post" action="/" autocomplete="off">
+      <input
+        type="text"
+        name="code"
+        value="{{ code }}"
+        placeholder="e.g. KSFO, EGLL, RJTT"
+        aria-label="Airport code"
+        maxlength="4"
+        autofocus
+        required>
+      <button type="submit">Read weather</button>
+    </form>
+
+    <p class="hint">Most US airports start with <strong>K</strong> (KSFO, KJFK, KORD).</p>
+
+    {% if error %}
+      <div class="error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if report %}
+      <section class="report">
+        <h2>
+          {{ report.station }}
+          {% if report.station_name %}<span class="station-name">— {{ report.station_name }}</span>{% endif %}
+        </h2>
+        <ul class="lines">
+          {% for line in report.lines %}
+            <li>{{ line }}</li>
+          {% endfor %}
+        </ul>
+        <details class="raw">
+          <summary>Show raw METAR</summary>
+          <code>{{ report.raw }}</code>
+        </details>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
